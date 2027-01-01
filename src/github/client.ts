@@ -57,6 +57,7 @@ export function createOctokit(options: ClientOptions): Octokit {
  * @internal
  * @param log        - Optional logger for retry warnings.
  * @param maxRetries - Number of times a throttled request is retried.
+ * @returns          The callback, which returns whether to retry the request.
  */
 export function makeRateLimitHandler(log: Logger | undefined, maxRetries: number) {
 	return function onRateLimit(
@@ -77,6 +78,7 @@ export function makeRateLimitHandler(log: Logger | undefined, maxRetries: number
  * @internal
  * @param log        - Optional logger for retry warnings.
  * @param maxRetries - Number of times a throttled request is retried.
+ * @returns          The callback, which returns whether to retry the request.
  */
 export function makeSecondaryRateLimitHandler(log: Logger | undefined, maxRetries: number) {
 	return function onSecondaryRateLimit(

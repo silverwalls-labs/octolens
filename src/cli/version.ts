@@ -10,6 +10,7 @@ import { dirname, resolve } from 'node:path';
  * field is missing.
  *
  * @param pkgPath - Optional path to a `package.json` file.
+ * @returns       The version, or `0.0.0` when the field is missing.
  */
 export function readVersion(pkgPath?: string): string {
 	if (pkgPath === undefined) {

@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { parseArgs, CliUsageError } from '../../src/cli/parse-args.ts';
 import { isSeverity } from '../../src/types/index.ts';
 import { arbArgv, fuzzParams } from '../helpers/arbitraries.ts';
@@ -17,8 +17,8 @@ const FORMATS = [
 ];
 
 describe('parseArgs fuzz', () => {
-	test('parseArgs yields a valid command or a usage error', () => {
-		fc.assert(fc.property(arbArgv, (argv: string[]): void => {
+	test('parseArgs yields a valid command or a usage error', async () => {
+		await fc.assert(fc.property(arbArgv, (argv: string[]): void => {
 			let result;
 
 			try {

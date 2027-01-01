@@ -189,6 +189,7 @@ export type RepoTeamsResult = {
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The normalised repository metadata.
  */
 export function getRepoMetadata(
 	octokit: Octokit,
@@ -208,6 +209,7 @@ export function getRepoMetadata(
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
  * @param branch  - Branch to inspect.
+ * @returns       The protection settings, or the default when unavailable.
  */
 export function getBranchProtection(
 	octokit: Octokit,
@@ -227,6 +229,7 @@ export function getBranchProtection(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       Whether any analyses were found.
  */
 export function getCodeScanningStatus(
 	octokit: Octokit,
@@ -245,6 +248,7 @@ export function getCodeScanningStatus(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       Whether a policy file was found.
  */
 export function getSecurityPolicyStatus(
 	octokit: Octokit,
@@ -263,6 +267,7 @@ export function getSecurityPolicyStatus(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The validation outcome.
  */
 export function getCodeownersErrors(
 	octokit: Octokit,
@@ -281,6 +286,7 @@ export function getCodeownersErrors(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       Whether a CODEOWNERS file exists.
  */
 export function getCodeownersFilePresent(
 	octokit: Octokit,
@@ -299,6 +305,7 @@ export function getCodeownersFilePresent(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       Summaries of all rulesets, with their enforcement status.
  */
 export function getRepoRulesets(
 	octokit: Octokit,
@@ -317,6 +324,7 @@ export function getRepoRulesets(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The assigned property values.
  */
 export function getRepoCustomPropertyValues(
 	octokit: Octokit,
@@ -335,6 +343,7 @@ export function getRepoCustomPropertyValues(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param org     - Organisation login.
+ * @returns       The property definitions.
  */
 export function getOrgCustomPropertySchema(
 	octokit: Octokit,
@@ -374,6 +383,7 @@ export type DefaultWorkflowPermissions = {
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The effective policy for the repository.
  */
 export function getActionsPermissions(
 	octokit: Octokit,
@@ -392,6 +402,7 @@ export function getActionsPermissions(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       Token defaults reported by the API.
  */
 export function getDefaultWorkflowPermissions(
 	octokit: Octokit,
@@ -410,6 +421,7 @@ export function getDefaultWorkflowPermissions(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       Whether security updates are enabled.
  */
 export function getAutomatedSecurityFixesEnabled(
 	octokit: Octokit,
@@ -428,6 +440,7 @@ export function getAutomatedSecurityFixesEnabled(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       Each user with direct access and their permissions.
  */
 export function getDirectCollaborators(
 	octokit: Octokit,
@@ -446,6 +459,7 @@ export function getDirectCollaborators(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       Each outside user and their permissions.
  */
 export function getOutsideCollaborators(
 	octokit: Octokit,
@@ -464,6 +478,7 @@ export function getOutsideCollaborators(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The environment summaries.
  */
 export function getEnvironments(
 	octokit: Octokit,
@@ -482,6 +497,7 @@ export function getEnvironments(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The number of branches.
  */
 export function getBranchCount(
 	octokit: Octokit,
@@ -500,6 +516,7 @@ export function getBranchCount(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The secret inventory.
  */
 export function getActionsSecrets(
 	octokit: Octokit,
@@ -518,6 +535,7 @@ export function getActionsSecrets(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The secret inventory.
  */
 export function getDependabotSecrets(
 	octokit: Octokit,
@@ -536,6 +554,7 @@ export function getDependabotSecrets(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The secret inventory.
  */
 export function getCodespacesSecrets(
 	octokit: Octokit,
@@ -554,6 +573,7 @@ export function getCodespacesSecrets(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       Whether the feature is enabled.
  */
 export function getPrivateVulnerabilityReporting(
 	octokit: Octokit,
@@ -572,6 +592,7 @@ export function getPrivateVulnerabilityReporting(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The runner inventory.
  */
 export function getRepoRunners(
 	octokit: Octokit,
@@ -590,6 +611,7 @@ export function getRepoRunners(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The webhook summaries.
  */
 export function getRepoWebhooks(
 	octokit: Octokit,
@@ -608,6 +630,7 @@ export function getRepoWebhooks(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The deploy key summaries.
  */
 export function getDeployKeys(
 	octokit: Octokit,
@@ -626,6 +649,7 @@ export function getDeployKeys(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
+ * @returns       The team access summary.
  */
 export function getRepoTeams(
 	octokit: Octokit,
@@ -720,6 +744,7 @@ export type OrgPrivateForkPrWorkflows = {
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param org     - Organisation login.
+ * @returns       The normalised organisation settings.
  */
 export function getOrgMetadata(
 	octokit: Octokit,
@@ -738,6 +763,7 @@ export function getOrgMetadata(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param org     - Organisation login.
+ * @returns       The effective policy for the organisation.
  */
 export function getOrgActionsPermissions(
 	octokit: Octokit,
@@ -756,6 +782,7 @@ export function getOrgActionsPermissions(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param org     - Organisation login.
+ * @returns       Token defaults reported by the API.
  */
 export function getOrgDefaultWorkflowPermissions(
 	octokit: Octokit,
@@ -774,6 +801,7 @@ export function getOrgDefaultWorkflowPermissions(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param org     - Organisation login.
+ * @returns       The webhook inventory.
  */
 export function getOrgWebhooks(
 	octokit: Octokit,
@@ -792,6 +820,7 @@ export function getOrgWebhooks(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param org     - Organisation login.
+ * @returns       The allowed-actions selection.
  */
 export function getOrgAllowedActions(
 	octokit: Octokit,
@@ -810,6 +839,7 @@ export function getOrgAllowedActions(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param org     - Organisation login.
+ * @returns       The approval policy.
  */
 export function getOrgForkPrApproval(
 	octokit: Octokit,
@@ -828,6 +858,7 @@ export function getOrgForkPrApproval(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param org     - Organisation login.
+ * @returns       The private-fork workflow settings.
  */
 export function getOrgPrivateForkPrWorkflows(
 	octokit: Octokit,
@@ -856,8 +887,9 @@ export type OrgRepoListing = {
  * full listing is fetched. Not cached — the listing is a one-shot stream.
  * Errors (including rate limits) propagate to the caller.
  *
- * @param octokit - Authenticated Octokit client.
- * @param org     - Organisation login.
+ * @param  octokit - Authenticated Octokit client.
+ * @param  org     - Organisation login.
+ * @yields One listing per repository.
  */
 export async function *listOrgRepos(
 	octokit: Octokit,
@@ -1051,7 +1083,7 @@ async function fetchCodeownersFilePresent(
  *
  * @param octokit - Authenticated Octokit client.
  * @param repo    - Target repository.
- * @returns       Summaries of the active rulesets.
+ * @returns       Summaries of all rulesets, with their enforcement status.
  */
 function fetchRepoRulesets(
 	octokit: Octokit,
@@ -2237,6 +2269,7 @@ type ErrorResponse = {
  *
  * @internal
  * @param err - Error thrown by an Octokit request.
+ * @returns   Whether the error is a rate limit.
  */
 export function isRateLimited(err: unknown): boolean {
 	if (isHttpStatus(err, 429)) {

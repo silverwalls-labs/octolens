@@ -66,6 +66,7 @@ export type PrettyOptions = {
  *
  * @param result  - The scan result to format.
  * @param options - Formatting options.
+ * @returns       The formatted text.
  */
 export function formatPretty(result: ScanResult, options: PrettyOptions = {}): string {
 	const useColor = options.color ?? colorEnabledByDefault();
@@ -117,6 +118,7 @@ export function formatPretty(result: ScanResult, options: PrettyOptions = {}): s
  *
  * @param report  - The fleet scan report to format.
  * @param options - Formatting options.
+ * @returns       The formatted text.
  */
 export function formatPrettyReport(report: OrgScanReport, options: PrettyOptions = {}): string {
 	const useColor = options.color ?? colorEnabledByDefault();

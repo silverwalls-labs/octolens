@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { SEVERITIES } from '../../src/types/index.ts';
 import type {
 	Finding,

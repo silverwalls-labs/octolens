@@ -5,6 +5,7 @@ import type { Finding } from '../types/index.ts';
  * findings, the organisation login for org findings.
  *
  * @param finding - The finding to label.
+ * @returns       `owner/name`, or the login of the organisation.
  */
 export function subjectLabel(finding: Finding): string {
 	if (finding.repo) {

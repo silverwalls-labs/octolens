@@ -7,6 +7,8 @@ import type { CachedFetcher } from '../types/index.ts';
  * single in-flight request. If the loader rejects, the entry is evicted so
  * the next call retries. There is no TTL or size limit — the cache lives
  * for the lifetime of the returned object (typically one scan).
+ *
+ * @returns The empty cache.
  */
 export function createCachedFetcher(): CachedFetcher {
 	const cache = new Map<string, Promise<unknown>>();
@@ -52,6 +54,7 @@ function makeEvictOnError(cache: Map<string, Promise<unknown>>, key: string) {
  *
  * @param parent         - Cache receiving keys that match a shared prefix.
  * @param sharedPrefixes - Key prefixes routed to the parent cache.
+ * @returns              The layered cache.
  */
 export function createScopedCache(
 	parent: CachedFetcher,

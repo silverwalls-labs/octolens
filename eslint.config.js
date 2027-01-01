@@ -165,6 +165,16 @@ export default defineConfig([
 			'jsdoc/require-returns-type': 'off',
 			'jsdoc/require-throws-type': 'off',
 			'jsdoc/require-yields-type': 'off',
+
+			// Our generators take no input, so there is nothing to put in @next.
+			'jsdoc/require-yields': [
+				'error',
+				{
+					contexts: [ 'any' ],
+					exemptedBy: [ 'inheritdoc' ],
+					withGeneratorTag: true,
+				},
+			],
 			'jsdoc/require-next-type': 'off',
 
 			// Conflicts with no-multiple-empty-lines(max:1) / padded-blocks(never).

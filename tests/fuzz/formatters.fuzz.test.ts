@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
 	formatJson,
 	formatMarkdown,
@@ -17,20 +17,20 @@ import {
 import type { OrgScanReport, ScanResult } from '../../src/types/index.ts';
 
 describe('formatters fuzz', () => {
-	test('formatJson round-trips any scan result', () => {
-		fc.assert(fc.property(arbScanResult, (result: ScanResult): void => {
+	test('formatJson round-trips any scan result', async () => {
+		await fc.assert(fc.property(arbScanResult, (result: ScanResult): void => {
 			assert.deepEqual(JSON.parse(formatJson(result)), result);
 		}), fuzzParams);
 	});
 
-	test('formatJson round-trips any fleet report', () => {
-		fc.assert(fc.property(arbOrgScanReport, (report: OrgScanReport): void => {
+	test('formatJson round-trips any fleet report', async () => {
+		await fc.assert(fc.property(arbOrgScanReport, (report: OrgScanReport): void => {
 			assert.deepEqual(JSON.parse(formatJson(report)), report);
 		}), fuzzParams);
 	});
 
-	test('markdown and pretty renderers never crash or leak undefined', () => {
-		fc.assert(fc.property(arbScanResult, (result: ScanResult): void => {
+	test('markdown and pretty renderers never crash or leak undefined', async () => {
+		await fc.assert(fc.property(arbScanResult, (result: ScanResult): void => {
 			const md = formatMarkdown(result);
 
 			assert.equal(typeof md, 'string');
@@ -45,8 +45,8 @@ describe('formatters fuzz', () => {
 		}), fuzzParams);
 	});
 
-	test('fleet report renderers never crash or leak undefined', () => {
-		fc.assert(fc.property(arbOrgScanReport, (report: OrgScanReport): void => {
+	test('fleet report renderers never crash or leak undefined', async () => {
+		await fc.assert(fc.property(arbOrgScanReport, (report: OrgScanReport): void => {
 			const md = formatMarkdownReport(report);
 
 			assert.equal(typeof md, 'string');
@@ -61,8 +61,8 @@ describe('formatters fuzz', () => {
 		}), fuzzParams);
 	});
 
-	test('formatSarif emits one valid run for any scan result', () => {
-		fc.assert(fc.property(arbScanResult, (result: ScanResult): void => {
+	test('formatSarif emits one valid run for any scan result', async () => {
+		await fc.assert(fc.property(arbScanResult, (result: ScanResult): void => {
 			const run = parseSarifRun(formatSarif(result, { toolVersion: '0.0.0' }));
 
 			assert.equal(run.results.length, result.findings.length);
@@ -70,8 +70,8 @@ describe('formatters fuzz', () => {
 		}), fuzzParams);
 	});
 
-	test('formatSarif flattens any fleet report into one run', () => {
-		fc.assert(fc.property(arbOrgScanReport, (report: OrgScanReport): void => {
+	test('formatSarif flattens any fleet report into one run', async () => {
+		await fc.assert(fc.property(arbOrgScanReport, (report: OrgScanReport): void => {
 			const run = parseSarifRun(formatSarif(report, { toolVersion: '0.0.0' }));
 			const expected = report.org.findings.length +
 				report.repos.reduce((sum, repo) => sum + repo.findings.length, 0);

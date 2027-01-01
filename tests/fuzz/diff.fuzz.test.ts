@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
 	diffFindings,
 	fingerprint,
@@ -14,8 +14,8 @@ import {
 import type { Finding, ScanResult } from '../../src/types/index.ts';
 
 describe('diff fuzz', () => {
-	test('added + unchanged === current.length', () => {
-		fc.assert(fc.property(
+	test('added + unchanged === current.length', async () => {
+		await fc.assert(fc.property(
 			fc.array(arbFinding, { maxLength: 8 }),
 			fc.array(arbFinding, { maxLength: 8 }),
 			(baseline: Finding[], current: Finding[]): void => {
@@ -29,8 +29,8 @@ describe('diff fuzz', () => {
 		), fuzzParams);
 	});
 
-	test('diffing identical arrays produces zero added', () => {
-		fc.assert(fc.property(
+	test('diffing identical arrays produces zero added', async () => {
+		await fc.assert(fc.property(
 			fc.array(arbFinding, { maxLength: 8 }),
 			(findings: Finding[]): void => {
 				const { added, summary } = diffFindings(findings, findings);
@@ -43,8 +43,8 @@ describe('diff fuzz', () => {
 		), fuzzParams);
 	});
 
-	test('every added finding is referentially from current', () => {
-		fc.assert(fc.property(
+	test('every added finding is referentially from current', async () => {
+		await fc.assert(fc.property(
 			fc.array(arbFinding, { maxLength: 8 }),
 			fc.array(arbFinding, { maxLength: 8 }),
 			(baseline: Finding[], current: Finding[]): void => {
@@ -60,8 +60,8 @@ describe('diff fuzz', () => {
 		), fuzzParams);
 	});
 
-	test('fingerprint is deterministic', () => {
-		fc.assert(fc.property(
+	test('fingerprint is deterministic', async () => {
+		await fc.assert(fc.property(
 			arbFinding,
 			(finding: Finding): void => {
 				assert.equal(
@@ -72,8 +72,8 @@ describe('diff fuzz', () => {
 		), fuzzParams);
 	});
 
-	test('filterScanResult preserves structural fields', () => {
-		fc.assert(fc.property(
+	test('filterScanResult preserves structural fields', async () => {
+		await fc.assert(fc.property(
 			arbScanResult,
 			(result: ScanResult): void => {
 				const filtered = filterScanResult(result, []);

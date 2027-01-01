@@ -21,6 +21,7 @@ export type ExitCodeOptions = {
  *
  * @param result  - The scan result to evaluate.
  * @param options - Optional flags.
+ * @returns       The process exit code.
  */
 export function exitCodeFor(result: ScanResult, options: ExitCodeOptions = {}): 0 | 1 {
 	if (result.findings.length > 0) {
@@ -59,6 +60,7 @@ function isIncomplete(result: ScanResult): boolean {
  *
  * @param report  - The fleet scan report to evaluate.
  * @param options - Optional flags.
+ * @returns       The process exit code.
  */
 export function exitCodeForReport(report: OrgScanReport, options: ExitCodeOptions = {}): 0 | 1 {
 	if (report.summary.findingsTotal > 0) {
