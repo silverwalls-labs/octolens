@@ -305,7 +305,7 @@ export function getCodeownersFilePresent(
  * @param octokit - Authenticated Octokit client.
  * @param cache   - Per-scan cache that deduplicates GitHub API calls.
  * @param repo    - Target repository.
- * @returns       Summaries of the active rulesets.
+ * @returns       Summaries of all rulesets, with their enforcement status.
  */
 export function getRepoRulesets(
 	octokit: Octokit,
@@ -1083,7 +1083,7 @@ async function fetchCodeownersFilePresent(
  *
  * @param octokit - Authenticated Octokit client.
  * @param repo    - Target repository.
- * @returns       Summaries of the active rulesets.
+ * @returns       Summaries of all rulesets, with their enforcement status.
  */
 function fetchRepoRulesets(
 	octokit: Octokit,
