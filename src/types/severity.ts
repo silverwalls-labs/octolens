@@ -41,6 +41,7 @@ export function isSeverity(value: string): value is Severity {
  *
  * @param a - First severity.
  * @param b - Second severity.
+ * @returns The sort order, as `Array.prototype.sort` expects it.
  */
 export function compareSeverity(a: Severity, b: Severity): number {
 	return SEVERITY_RANK[b] - SEVERITY_RANK[a];

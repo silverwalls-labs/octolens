@@ -12,7 +12,7 @@ export type BaselineTargetType = 'repo' | 'org' | 'org-fleet';
  * Used to reject a baseline produced for a different repo or organisation.
  */
 export type BaselineTarget = {
-	/** The target type. */
+	/** Whether the report covers one repository, an organisation or its fleet. */
 	type: BaselineTargetType;
 
 	/** Repository owner (repo baselines). */

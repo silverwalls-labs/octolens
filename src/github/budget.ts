@@ -57,6 +57,7 @@ export type RateBudget = {
  * in-flight scans can finish without ever reaching zero.
  *
  * @param options - Budget configuration.
+ * @returns       A budget that observes the client. Await `acquire()` before each request.
  */
 export function createRateBudget(options: RateBudgetOptions): RateBudget {
 	const now = options.now ?? Date.now;

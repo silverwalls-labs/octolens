@@ -22,6 +22,7 @@ const LEVEL_RANK: Record<LogLevel, number> = {
  * suppresses all output.
  *
  * @param level - Minimum level to emit. Defaults to `'warn'`.
+ * @returns     A logger that drops messages below `level`.
  */
 export function createLogger(level: LogLevel = 'warn'): Logger {
 	const threshold = LEVEL_RANK[level];
