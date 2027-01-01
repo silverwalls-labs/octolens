@@ -1,6 +1,6 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
 	compareSeverity,
 	isSeverity,
@@ -32,8 +32,8 @@ const LEVELS = [
 ];
 
 describe('invariants fuzz', () => {
-	test('compareSeverity is a total order consistent with meetsThreshold', () => {
-		fc.assert(
+	test('compareSeverity is a total order consistent with meetsThreshold', async () => {
+		await fc.assert(
 			fc.property(
 				arbSeverity,
 				arbSeverity,
@@ -59,14 +59,14 @@ describe('invariants fuzz', () => {
 		);
 	});
 
-	test('isSeverity accepts only the five levels', () => {
-		fc.assert(fc.property(arbText, (value: string): void => {
+	test('isSeverity accepts only the five levels', async () => {
+		await fc.assert(fc.property(arbText, (value: string): void => {
 			assert.equal(isSeverity(value), LEVELS.includes(value));
 		}), fuzzParams);
 	});
 
-	test('exit codes are always binary and justified', () => {
-		fc.assert(fc.property(
+	test('exit codes are always binary and justified', async () => {
+		await fc.assert(fc.property(
 			arbScanResult,
 			fc.boolean(),
 			(result: ScanResult, failOnIncomplete: boolean): void => {
@@ -88,8 +88,8 @@ describe('invariants fuzz', () => {
 		), fuzzParams);
 	});
 
-	test('fleet exit codes are always binary and justified', () => {
-		fc.assert(fc.property(
+	test('fleet exit codes are always binary and justified', async () => {
+		await fc.assert(fc.property(
 			arbOrgScanReport,
 			fc.boolean(),
 			(report: OrgScanReport, failOnIncomplete: boolean): void => {
@@ -113,8 +113,8 @@ describe('invariants fuzz', () => {
 		), fuzzParams);
 	});
 
-	test('subjectLabel always yields a printable subject', () => {
-		fc.assert(fc.property(arbFinding, (finding: Finding): void => {
+	test('subjectLabel always yields a printable subject', async () => {
+		await fc.assert(fc.property(arbFinding, (finding: Finding): void => {
 			const label = subjectLabel(finding);
 
 			assert.equal(typeof label, 'string');

@@ -10,7 +10,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
 	loadConfig, ConfigError, PROJECT_CONFIG_FILES,
 } from '../../src/config/loader.ts';
@@ -93,9 +93,9 @@ describe('config loader fuzz', () => {
 		rmSync(root, { recursive: true, force: true });
 	});
 
-	test('arbitrary file contents load or fail with a ConfigError', () => {
+	test('arbitrary file contents load or fail with a ConfigError', async () => {
 		// Binary units cover the full code-point range, lone surrogates included.
-		fc.assert(fc.property(
+		await fc.assert(fc.property(
 			fc.string({ unit: 'binary' }),
 			fc.constantFrom(...PROJECT_CONFIG_FILES),
 			(raw: string, name: string): void => {
@@ -110,9 +110,9 @@ describe('config loader fuzz', () => {
 		), fuzzParams);
 	});
 
-	test('arbitrary JSON documents load or fail with a ConfigError', () => {
+	test('arbitrary JSON documents load or fail with a ConfigError', async () => {
 		// Valid JSON is valid JSONC and JSON5, so one document feeds all grammars.
-		fc.assert(fc.property(
+		await fc.assert(fc.property(
 			fc.jsonValue(),
 			fc.constantFrom(...PROJECT_CONFIG_FILES),
 			(doc: unknown, name: string): void => {
@@ -139,8 +139,8 @@ describe('config loader fuzz', () => {
 		), fuzzParams);
 	});
 
-	test('arbitrary package.json octolens keys load or fail with a ConfigError', () => {
-		fc.assert(fc.property(fc.jsonValue(), (doc: unknown): void => {
+	test('arbitrary package.json octolens keys load or fail with a ConfigError', async () => {
+		await fc.assert(fc.property(fc.jsonValue(), (doc: unknown): void => {
 			writeFileSync(pkgPath, JSON.stringify({ name: 'app', octolens: doc }));
 
 			let result;
@@ -164,8 +164,8 @@ describe('config loader fuzz', () => {
 		}), fuzzParams);
 	});
 
-	test('merging two valid configs keeps every key, project winning', () => {
-		fc.assert(fc.property(arbValidConfig, arbValidConfig, (homeDoc, projectDoc): void => {
+	test('merging two valid configs keeps every key, project winning', async () => {
+		await fc.assert(fc.property(arbValidConfig, arbValidConfig, (homeDoc, projectDoc): void => {
 			const dir = dirs.get('octolens.config.json') as { cwd: string; configPath: string; };
 
 			writeFileSync(homeConfigPath, JSON.stringify(homeDoc));
@@ -194,8 +194,8 @@ describe('config loader fuzz', () => {
 		}), fuzzParams);
 	});
 
-	test('valid configs always load and round-trip losslessly', () => {
-		fc.assert(fc.property(
+	test('valid configs always load and round-trip losslessly', async () => {
+		await fc.assert(fc.property(
 			arbValidConfig,
 			fc.constantFrom(...PROJECT_CONFIG_FILES),
 			(doc, name): void => {
